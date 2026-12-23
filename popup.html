@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>冷静清单</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- 顶部：标题 + 已省下总额 + 已放弃件数 -->
+    <header class="header">
+      <div class="title">冷静清单</div>
+      <div class="saved">
+        <span class="saved-label">已省下</span>
+        <span class="saved-amount" id="savedAmount">¥0</span>
+        <span class="saved-count" id="savedCount"></span>
+      </div>
+    </header>
+
+    <!-- 暂存当前商品表单（可折叠） -->
+    <section class="form-card" id="formCard">
+      <div class="form-head">
+        <h2>暂存当前商品</h2>
+        <button type="button" id="toggleFormBtn" class="btn tiny" aria-expanded="true">收起</button>
+      </div>
+
+      <div class="form-body" id="formBody">
+        <div class="field">
+          <label for="nameInput">商品名称</label>
+          <input id="nameInput" type="text" placeholder="商品名称" maxlength="120">
+        </div>
+
+        <div class="field">
+          <label for="priceInput">价格（元）</label>
+          <div class="price-wrap">
+            <span class="price-prefix" aria-hidden="true">¥</span>
+            <input id="priceInput" type="number" min="0" step="0.01" placeholder="未识别到价格，请手动填写">
+            <button type="button" id="reReadPriceBtn" class="btn tiny" aria-label="重新读取页面价格">重读</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="noteInput">备注 / 心理价位</label>
+          <input id="noteInput" type="text" placeholder="例如：等打折到 200 再买" maxlength="200">
+        </div>
+
+        <div class="field">
+          <label>冷却天数</label>
+          <div class="cooldown-row">
+            <div class="seg" id="cooldownSeg">
+              <button type="button" class="seg-btn" data-days="3">3 天</button>
+              <button type="button" class="seg-btn active" data-days="7">7 天</button>
+              <button type="button" class="seg-btn" data-days="14">14 天</button>
+              <button type="button" class="seg-btn" data-days="custom">自定义</button>
+            </div>
+            <input id="customDaysInput" type="number" min="1" max="365" step="1" placeholder="天数" hidden>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="addBtn" class="btn primary">加入冷静清单</button>
+          <span id="sourceHint" class="hint"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 清单区 -->
+    <section class="list-section">
+      <div class="tabs" id="tabs">
+        <button type="button" class="tab active" data-filter="all">全部</button>
+        <button type="button" class="tab" data-filter="cooling">冷却中</button>
+        <button type="button" class="tab" data-filter="ready">可决定</button>
+        <button type="button" class="tab" data-filter="done">已处理</button>
+      </div>
+
+      <div class="list-toolbar">
+        <input id="searchInput" type="search" placeholder="搜索名称或备注" maxlength="100" aria-label="搜索记录">
+        <select id="sortSelect" aria-label="排序方式">
+          <option value="default">默认排序</option>
+          <option value="price-desc">价格从高到低</option>
+          <option value="created-desc">最近加入</option>
+        </select>
+      </div>
+
+      <ul class="list" id="list" aria-live="polite"></ul>
+      <div class="empty" id="emptyTip">还没有记录，先把想买的东西存进来吧。</div>
+    </section>
+
+    <!-- 删除后的撤销提示条 -->
+    <div id="undoToast" class="undo-toast" hidden>
+      <span id="undoText"></span>
+      <button type="button" id="undoBtn" class="btn tiny">撤销</button>
+    </div>
+
+    <!-- 底部工具栏 -->
+    <footer class="footer">
+      <button type="button" id="clearDoneBtn" class="btn small">清空已处理</button>
+      <button type="button" id="exportBtn" class="btn small">导出 JSON</button>
+      <button type="button" id="importBtn" class="btn small">导入 JSON</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </footer>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
