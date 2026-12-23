@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "冷静清单",
+  "version": "1.2.0",
+  "description": "暂存想买的商品，设置冷却期，到期后再决定买不买；不买就累计已省下的钱。所有数据只存在本地。",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "action": {
+    "default_title": "冷静清单",
+    "default_popup": "popup.html"
+  }
+}
